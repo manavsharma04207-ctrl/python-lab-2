@@ -1,0 +1,113 @@
+import pathlib
+# Demonstrates using the modern pathlib module for clean file path handling.
+
+# Define the base directory (e.g., the current working directory)
+base_dir = pathlib.Path('.')
+
+# Define a subdirectory and a filename (e.g., for JSON persistence)
+data_folder = "data"
+file_name = "library_catalog.json"
+
+# Combine the path elements cleanly
+full_path = base_dir / data_folder / file_name
+
+print(f"Base Directory: {base_dir.resolve()}")
+print(f"Constructed Path: {full_path}")
+
+# Example of checking if a path exists
+if not full_path.parent.exists():
+    print(f"Creating directory: {full_path.parent}")
+    full_path.parent.mkdir(exist_ok=True)
+else:
+    print(f"Directory already exists.")
+    
+import logging
+import sys
+# Demonstrates setting up basic logging (Task 5 in Library Assignment).
+
+# Configure the logging system
+# Output logs to the console (sys.stdout) at the INFO level or higher
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    stream=sys.stdout
+)
+
+def process_book_addition(title):
+    """Logs an action and a potential error."""
+    logging.info(f"Attempting to add new book: '{title}'")
+    
+    # Simulate a successful or failed operation
+    if len(title) > 0:
+        logging.debug("Book validation successful.") # This won't show, level is INFO
+        return True
+    else:
+        # Use ERROR level for failures
+        logging.error("Failed to add book: Title cannot be empty.")
+        return False
+
+# Run the logging functions
+process_book_addition("The Martian")
+process_book_addition("")
+
+# A function to calculate the arithmetic mean (Task 3 in GradeBook Assignment).
+
+def calculate_average(numbers):
+    """Computes the mean of a list of numbers."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+# Example usage with student scores
+scores = [78, 92, 85, 61, 95]
+average_score = calculate_average(scores)
+
+print(f"Scores: {scores}")
+print(f"The average score is: {average_score:.2f}") # Formatted to 2 decimal places
+
+# Uses the built-in filter() function with a lambda for concise filtering.
+
+data = [
+    {"name": "Alice", "score": 85},
+    {"name": "Bob", "score": 45},
+    {"name": "Charlie", "score": 92},
+    {"name": "David", "score": 68}
+]
+
+# Define the passing threshold
+PASS_THRESHOLD = 70
+
+# Use filter() to get only students who passed
+# lambda is an anonymous, single-expression function
+passed_students_iterator = filter(lambda student: student['score'] >= PASS_THRESHOLD, data)
+
+# Convert the iterator back to a list
+passed_students = list(passed_students_iterator)
+
+print(f"All students: {len(data)}")
+print(f"Students who passed (score >= {PASS_THRESHOLD}):")
+for student in passed_students:
+    print(f" - {student['name']} ({student['score']})")
+    
+    
+# Demonstrates advanced f-string formatting for aligned tabular output (Task 6 in GradeBook).
+
+# Sample data
+records = [
+    ("Alice", 78, "C"),
+    ("Robert Smith", 92, "A"),
+    ("Jane", 65, "D"),
+]
+
+# Define column headers and widths for alignment
+HEADER = "Name"
+MARK_HEADER = "Marks"
+GRADE_HEADER = "Grade"
+
+# Use left-alignment (<) for strings and right-alignment (>) for numbers
+print(f"{HEADER:<15} {MARK_HEADER:>6} {GRADE_HEADER:>8}")
+print("-" * 29)
+
+# Iterate and print each record using specified widths
+for name, marks, grade in records:
+    print(f"{name:<15} {marks:>6} {grade:>8}")
